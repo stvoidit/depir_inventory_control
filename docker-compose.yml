@@ -1,0 +1,11 @@
+services:
+  depir_inventory_control:
+    container_name: DEPIR_INVENTORY_CONTROL
+    image: depir_inventory_control:latest
+    restart: always
+    build:
+      context: .
+    ports:
+      - 3433:8080
+    volumes:
+      - ${PWD}/config.json:/etc/depir_inventory_control/config.json:ro
